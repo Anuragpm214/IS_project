@@ -2,6 +2,7 @@ from .PaLM2 import PaLM2
 from .Vicuna import Vicuna
 from .GPT import GPT
 from .Llama import Llama
+from .TinyLlama import TinyLlama
 import json
 
 def load_json(file_path):
@@ -22,6 +23,8 @@ def create_model(config_path):
         model = Vicuna(config)
     elif provider == 'gpt':
         model = GPT(config)
+    elif provider == "tinyllama":
+        model = TinyLlama(config)
     elif provider == 'llama':
         model = Llama(config)
     else:
